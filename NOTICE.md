@@ -22,8 +22,8 @@ New in nap-vm: `install.sh`/`uninstall.sh`, the ownership manifest
 
 ## Ported source: WinPodX (MIT)
 
-Copyright (c) 2026 Kim DaeHyun (kernalix7@kodenet.io).
-https://github.com/kernalix7/winpodx
+Copyright (c) 2026 Kim DaeHyun (<kernalix7@kodenet.io>).
+<https://github.com/kernalix7/winpodx>
 
 Files ported from WinPodX (via hyprwin) are listed with their upstream path in
 `upstream/PROVENANCE.toml`. The guest payload under `guest/oem/` and
@@ -34,20 +34,20 @@ Files ported from WinPodX (via hyprwin) are listed with their upstream path in
 Each is fetched from its upstream over HTTPS (also on every redirect), with a
 size limit, and checked against a SHA-256 pinned in the source.
 
-- **virtio-win drivers** 0.1.302 (Red Hat), https://github.com/virtio-win/virtio-win-pkg-scripts
+- **virtio-win drivers** 0.1.302 (Red Hat), <https://github.com/virtio-win/virtio-win-pkg-scripts>
 - **IVSHMEM driver**, virtio-win prewhql 0.1-161 (Red Hat), as documented by
-  Looking Glass, https://looking-glass.io
+  Looking Glass, <https://looking-glass.io>
 - **MttVDD virtual display**, Virtual Display Driver (MIT),
-  https://github.com/VirtualDrivers/Virtual-Display-Driver
-- **WinFsp** (GPLv3 with FLOSS exception), https://github.com/winfsp/winfsp
-- **AudioGridder** 1.2.0 (MIT), https://github.com/apohl79/audiogridder
+  <https://github.com/VirtualDrivers/Virtual-Display-Driver>
+- **WinFsp** (GPLv3 with FLOSS exception), <https://github.com/winfsp/winfsp>
+- **AudioGridder** 1.2.0 (MIT), <https://github.com/apohl79/audiogridder>
 
 ## Thanks
 
-- **Dockur Windows** (https://github.com/dockur/windows): the QEMU device layout
+- **Dockur Windows** (<https://github.com/dockur/windows>): the QEMU device layout
   the VM definition follows.
 - **Looking Glass**: the shared-memory (IVSHMEM) path between guest and host.
-- **Omarchy** (https://omarchy.org): the desktop nap-vm integrates into.
+- **Omarchy** (<https://omarchy.org>): the desktop nap-vm integrates into.
 
 ## Runtime dependencies (not bundled)
 

@@ -25,7 +25,7 @@ jobs:
           PATH=/tmp/venv/bin:$PATH make lint-py
       - name: markdownlint and links
         run: |
-          npx --yes markdownlint-cli2 README.md AGENT-BRIEFING.md tests/INTEGRATION.md NOTICE.md CHANGELOG.md
+          npx --yes markdownlint-cli2@0.24.2 README.md AGENT-BRIEFING.md tests/INTEGRATION.md NOTICE.md CHANGELOG.md
           npx --yes markdown-link-check --quiet README.md AGENT-BRIEFING.md NOTICE.md || echo "link check: see above (the article link stays a placeholder until release; make release-check guards it)"
 
   rust:

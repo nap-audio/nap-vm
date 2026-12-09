@@ -1,0 +1,9 @@
+// markdownlint settings for CI (markdownlint-cli2, pinned in .github/workflows/ci.yml).
+{
+  "config": {
+    // Prose and wide tables are not wrapped at 80 columns.
+    "MD013": false,
+    // Tables are written compact by hand, not column-aligned.
+    "MD060": false
+  }
+}
