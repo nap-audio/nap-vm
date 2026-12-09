@@ -184,8 +184,8 @@ fi
 
 # Files from an older install that this version no longer has (unchanged ones only).
 if [ -f "$record" ]; then
-	awk -F '\t' 'NR == FNR { if (NF == 2) keep[$2] = 1; next } NF == 2 && !($2 in keep)' \
-		"$tmp_record" "$record" | while IFS="$(printf '\t')" read -r h p; do
+	awk -F '\t' 'NR == FNR { if (NF == 2) keep[$2] = 1; next } NF == 2 && !($2 in keep)' "$tmp_record" "$record" |
+		while IFS="$(printf '\t')" read -r h p; do
 			if [ -f "$p" ] && [ ! -L "$p" ] && [ "$(sha "$p")" = "$h" ]; then
 				rm -f "$p" && printf 'removed old %s\n' "$p"
 			fi
