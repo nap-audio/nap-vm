@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Send to Windows (nap-vm)
+Comment=Copy files or folders to L:\\nap-vm-inbox in the nap-vm VM
+Exec=nap-vm send %F
+Icon=nap-vm
+NoDisplay=true
+Terminal=false
+MimeType=inode/directory;application/octet-stream;application/x-ms-dos-executable;application/x-msdownload;application/vnd.microsoft.portable-executable;application/x-dosexec;application/x-msi;application/vnd.ms-msi;application/x-ms-installer;application/msix;application/msixbundle;application/appx;application/appxbundle;application/vnd.ms-appx;application/x-bat;application/x-msdos-program;text/x-msdos-batch;

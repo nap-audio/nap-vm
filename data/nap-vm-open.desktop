@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Open with Windows (nap-vm)
+Comment=Run Windows programs and installers in the nap-vm VM
+Exec=nap-vm open %f
+Icon=nap-vm
+NoDisplay=true
+Terminal=false
+MimeType=application/x-ms-dos-executable;application/x-msdownload;application/vnd.microsoft.portable-executable;application/x-dosexec;application/x-msi;application/vnd.ms-msi;application/x-ms-installer;

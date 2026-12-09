@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "id": "nap-audio.nap-vm",
+  "name": "Windows",
+  "version": "0.1.0",
+  "author": "nap-audio",
+  "license": "MIT",
+  "description": "nap-vm: the Windows VM for audio plugins in the Omarchy bar: VM state, start/stop, memory/CPU, running Windows apps.",
+  "kinds": [
+    "bar-widget"
+  ],
+  "entryPoints": {
+    "barWidget": "Panel.qml"
+  },
+  "barWidget": {
+    "displayName": "Windows",
+    "description": "Show whether the Windows VM is up, start or stop it, see its memory and CPU, stop running Windows apps, refresh discovered apps, and open the Windows Apps menu.",
+    "category": "System",
+    "aliases": [
+      "nap-vm",
+      "windows"
+    ],
+    "allowMultiple": false,
+    "defaultSection": "right",
+    "defaults": {
+      "napVmCommand": "nap-vm"
+    },
+    "schema": [
+      {
+        "key": "napVmCommand",
+        "type": "string",
+        "label": "nap-vm command",
+        "defaultValue": "nap-vm",
+        "description": "Executable used for every action. Resolved through a login shell, so ~/.local/bin works. Override with a full path to test against a stub."
+      }
+    ]
+  }
+}

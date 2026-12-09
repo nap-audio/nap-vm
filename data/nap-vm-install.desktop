@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Install in Windows (nap-vm)
+Comment=Copy an installer to the nap-vm VM and run it there
+Exec=nap-vm send --run %f
+Icon=nap-vm
+NoDisplay=true
+Terminal=false
+MimeType=inode/directory;application/x-ms-dos-executable;application/x-msdownload;application/vnd.microsoft.portable-executable;application/x-dosexec;application/x-msi;application/vnd.ms-msi;application/x-ms-installer;

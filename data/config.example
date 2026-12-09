@@ -1,0 +1,92 @@
+# nap-vm configuration (~/.config/nap-vm/config). Every key is optional;
+# the value shown is the default. Changes to [vm] need `nap-vm vm restart`.
+schema_version = 1
+
+[vm]
+# Directory holding the VM disk (data.img), firmware vars and the library disk.
+# Empty = ~/.local/share/nap-vm/vm. The disk holds your Windows install and
+# plugin licences: `nap-vm uninstall` keeps it unless you pass --purge.
+dir = ""
+# vCPUs and RAM (GB) Windows gets. ram_max_gb is QEMU's -m (0 = min(32, half the host)).
+cores = 4
+ram_gb = 8
+ram_max_gb = 0
+# Size of the Windows system disk at install time (GB, sparse file).
+disk_gb = 128
+# Windows edition inside the ISO, as `wiminfo` names it (e.g. "Windows 11 Pro").
+# Empty = `nap-vm install` lists the editions and asks.
+image = ""
+# File holding a product key for the unattended install. Empty = no key in the
+# answer file (Windows Setup may then ask for one in the VM console).
+product_key_file = ""
+# Skip Windows 11's TPM/Secure Boot/RAM checks during setup (LabConfig keys).
+bypass_checks = false
+# Emulated TPM 2.0 through swtpm.
+tpm = false
+# Pause the VM after this many seconds without a Windows window (0 = never).
+idle_pause_s = 30
+# Host folder Windows sees as a drive (virtiofs). Empty = ~/nap-vm/share, a folder
+# nap-vm creates for this. Windows can read everything in it, so "~/Downloads"
+# (or any other folder) here is your explicit choice; `nap-vm doctor` mentions it.
+downloads_share = ""
+downloads_letter = "N"
+# Windows may only read this folder (true), so programs in the VM cannot change
+# or delete your files there. nap-vm copies what you send or open into Windows.
+downloads_readonly = true
+# Second disk for sample libraries and plugin data (L:), sparse qcow2, created on
+# first start; relative = inside [vm] dir; empty = none.
+library_disk = "library.qcow2"
+library_disk_gb = 256
+# "hda": the VM's sound goes to PipeWire; "none": no sound device
+# (AudioGridder sends audio over the network either way).
+audio = "hda"
+# Extra host-loopback port forwards, e.g. ["tcp:55104:55104"].
+extra_hostfwd = []
+
+[display]
+# The Windows virtual display. 0 = take it from the host monitor.
+width = 0
+height = 0
+hz = 0
+scale = 0
+max_fps = 60
+
+[integration]
+# Windows apps as entries in the Omarchy launcher (.desktop files).
+launcher = true
+# The Windows applet in the Omarchy bar.
+applet = true
+
+[audiogridder]
+# Install the AudioGridder server in the VM and the plugin for your Linux DAW.
+enabled = true
+
+[auto_install]
+# Offer to install .exe/.msi files that land in watch_dir, inside the VM.
+# Off unless you turn it on (nap-vm install asks). Each file needs your click
+# on a notification; nothing ever runs on the Linux host.
+enabled = false
+# Empty = the shared folder ([vm] downloads_share). Set it, e.g. to "~/Downloads",
+# to be offered the installers you download there (your explicit choice).
+watch_dir = ""
+
+[transfer]
+# Limits for one `nap-vm send`/`open` (a file or a folder): total size in MB and
+# number of files (at most 20000). Everything is copied to a new folder and
+# SHA-256-checked in Windows before it runs.
+max_mb = 16384
+max_files = 20000
+
+[guest]
+# Windows security settings stay at their defaults. These two are concessions you
+# can choose before `nap-vm install` (they are applied at the first logon):
+# turn off virtualization-based security (VBS/HVCI) for performance,
+disable_vbs = false
+# exclude C:\OEM and the nap-vm agent from Microsoft Defender scans (only if
+# Defender quarantines the agent).
+defender_agent_exclusion = false
+
+[clap_rack]
+# Optional CLAP rack for Bitwig that talks to the AudioGridder server, a
+# prebuilt file from nap-vm's releases (sha256-checked). Off by default.
+enabled = false

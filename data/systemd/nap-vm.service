@@ -1,0 +1,9 @@
+# Installed by nap-vm (`nap-vm setup` / `nap-vm vm start`); removed by `nap-vm uninstall`.
+[Unit]
+Description=nap-vm Windows VM (QEMU)
+
+[Service]
+ExecStart=@NAP_VM@ vm exec-qemu
+ExecStop=@NAP_VM@ vm stop --from-unit
+KillMode=mixed
+TimeoutStopSec=150

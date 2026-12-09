@@ -1,0 +1,10 @@
+# Installed by nap-vm when [auto_install] enabled = true; removed by `nap-vm uninstall`.
+[Unit]
+Description=nap-vm: watch for downloaded Windows installers
+
+[Path]
+PathChanged=@WATCH_DIR@
+Unit=nap-vm-watch.service
+
+[Install]
+WantedBy=default.target

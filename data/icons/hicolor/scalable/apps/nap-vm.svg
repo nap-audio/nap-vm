@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- nap-vm: four window panes with a waveform across them -->
+  <rect x="6" y="6" width="24" height="24" rx="3" fill="#7aa2f7"/>
+  <rect x="34" y="6" width="24" height="24" rx="3" fill="#7aa2f7"/>
+  <rect x="6" y="34" width="24" height="24" rx="3" fill="#7aa2f7"/>
+  <rect x="34" y="34" width="24" height="24" rx="3" fill="#7aa2f7"/>
+  <polyline points="4,32 14,32 19,20 25,44 31,14 37,50 43,24 48,36 52,32 60,32"
+            fill="none" stroke="#1a1b26" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

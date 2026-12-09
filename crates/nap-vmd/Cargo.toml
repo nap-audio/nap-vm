@@ -1,0 +1,13 @@
+[package]
+name = "nap-vmd"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+nap-vm-proto = { path = "../nap-vm-proto" }
+serde_json = "1"
+smithay-client-toolkit = { version = "0.19", default-features = false, features = ["calloop"] }
+serde = { version = "1", features = ["derive"] }
+zbus = "5"
+rustix = { version = "1", features = ["fs"] }
+xkbcommon = "0.9"

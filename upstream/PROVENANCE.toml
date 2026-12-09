@@ -1,0 +1,68 @@
+# Files ported from WinPodX (https://github.com/kernalix7/winpodx), MIT.
+# upstream_base = d545584 (v0.10.4)
+# Reached nap-vm through hyprwin (MIT, see NOTICE.md); files nap-vm does not need were not carried over.
+
+[upstream]
+repo = "https://github.com/kernalix7/winpodx"
+base = "d545584"
+version = "0.10.4"
+
+[[file]]
+local = "src/nap_vm/apps.py"
+upstream = "src/winpodx/core/app.py"
+
+[[file]]
+local = "src/nap_vm/guest/discovery.py"
+upstream = "src/winpodx/core/discovery/__init__.py"
+
+[[file]]
+local = "src/nap_vm/paths.py"
+upstream = "src/winpodx/utils/paths.py"
+
+[[file]]
+local = "src/nap_vm/token.py"
+upstream = "src/winpodx/utils/agent_token.py"
+
+[[file]]
+local = "src/nap_vm/tomlio.py"
+upstream = "src/winpodx/utils/toml_writer.py"
+
+[[file]]
+local = "src/nap_vm/desktop/entries.py"
+upstream = "src/winpodx/desktop/entry.py"
+
+[[file]]
+local = "src/nap_vm/desktop/icons.py"
+upstream = "src/winpodx/desktop/icons.py"
+
+[[file]]
+local = "src/nap_vm/desktop/menu.py"
+upstream = "src/winpodx/desktop/menu.py"
+
+[[file]]
+local = "src/nap_vm/desktop/notify.py"
+upstream = "src/winpodx/desktop/notify.py"
+
+[[file]]
+local = "src/nap_vm/omarchy/state.py"
+upstream = "src/winpodx/omarchy/state.py"
+
+[[file]]
+local = "src/nap_vm/omarchy/menu.py"
+upstream = "src/winpodx/omarchy/menu.py"
+
+[[file]]
+local = "src/nap_vm/omarchy/plugin.py"
+upstream = "src/winpodx/omarchy/plugin.py"
+
+[[file]]
+local = "src/nap_vm/omarchy/setup.py"
+upstream = "src/winpodx/omarchy/setup.py"
+
+[[file]]
+local = "src/nap_vm/omarchy/status.py"
+upstream = "src/winpodx/omarchy/status.py"
+
+[[file]]
+local = "src/nap_vm/cli_omarchy.py"
+upstream = "src/winpodx/cli/omarchy.py"

@@ -1,0 +1,53 @@
+# Brand-scan rules for nap-vm, for the Not A Phase Audio scanner (site repo:
+# tools/brand-scan/brand_scan.py). Run: make brand-scan (BRAND_SCAN=<path to brand_scan.py>).
+# This public file holds nap-vm's own rules and its allow list. The maintainers run the
+# same scan a second time with their private term list (third-party brand names) before
+# every release; those terms are not published here.
+# No zones: every gated hit in any file fails unless the allow list below covers it.
+
+[settings]
+exclude = [
+  "tools/brand-scan.toml",
+  "Cargo.lock",
+]
+
+# ---------------------------------------------------------------- categories
+
+[[category]]
+id = "dependency-audiogridder"
+gate = true
+terms = ["AudioGridder"]
+
+[[category]]
+id = "old-product-name"
+gate = true
+terms = ["hyprwin"]
+
+# ---------------------------------------------------------------- dispositions
+
+[[disposition]]
+categories = ["dependency-audiogridder"]
+action = "keep"
+note = "required, credited MIT dependency, named factually"
+
+[[disposition]]
+categories = ["old-product-name"]
+action = "review"
+note = "only in licence and credits"
+
+# ---------------------------------------------------------------- allow list (one reason each)
+
+[[allow]]
+paths = ["**"]
+categories = ["dependency-audiogridder"]
+reason = "AudioGridder (MIT, credited in NOTICE.md) is the dependency nap-vm installs and configures; its name is used factually."
+
+[[allow]]
+paths = ["LICENSE", "NOTICE.md", "upstream/PROVENANCE.toml"]
+categories = ["old-product-name"]
+reason = "The MIT notices and provenance records of the carried-over code must name the project it came from."
+
+# Two single lines carry the scanner's inline marker instead of a path rule:
+# README.md "Credits and licence" line (the same attribution), and
+# src/nap_vm/omarchy/plugin/Panel.qml `IpcHandler` (a Quickshell type whose name
+# contains a term of the private list).

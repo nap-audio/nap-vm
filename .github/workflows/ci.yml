@@ -1,0 +1,96 @@
+# CI for nap-audio/nap-vm (see the REPO_SLUG file). Nothing here boots Windows.
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: shellcheck and shfmt (required)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq shellcheck shfmt
+          make lint-sh
+          shfmt -d install.sh uninstall.sh tests/*.sh tools/release.sh
+      - name: ruff (required)
+        run: |
+          python3 -m venv /tmp/venv && /tmp/venv/bin/pip install -q -r requirements-dev.txt
+          PATH=/tmp/venv/bin:$PATH make lint-py
+      - name: markdownlint and links
+        run: |
+          npx --yes markdownlint-cli2 README.md AGENT-BRIEFING.md tests/INTEGRATION.md NOTICE.md CHANGELOG.md
+          npx --yes markdown-link-check --quiet README.md AGENT-BRIEFING.md NOTICE.md || echo "link check: see above (the article link stays a placeholder until release; make release-check guards it)"
+
+  rust:
+    # The window daemon and the protocol on Linux, the guest agent for Windows (x86_64).
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: toolchain
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq gcc-mingw-w64-x86-64 libxkbcommon-dev pkg-config
+          rustup target add x86_64-pc-windows-gnu
+      - run: cargo test --workspace
+      - run: cargo build --release -p nap-vmd
+      - run: cargo build --release --target x86_64-pc-windows-gnu -p nap-vm-agent
+
+  guest-scripts:
+    # The PowerShell that checks and starts programs in Windows, run under PowerShell 7
+    # (preinstalled on GitHub's Ubuntu runners). These tests must run here, not skip.
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: PowerShell tests (required)
+        shell: bash # -eo pipefail: a pytest failure is not hidden by tee
+        run: |
+          pwsh --version
+          python3 -m venv /tmp/venv && /tmp/venv/bin/pip install -q -r requirements-dev.txt
+          /tmp/venv/bin/python -m pytest -q -rs tests/test_guest_run.py tests/test_launch_types.py tests/test_vm_install.py | tee /tmp/pytest.out
+          ! grep -q 'SKIPPED' /tmp/pytest.out
+
+  test:
+    # Clean containers of each distribution, run as a normal user.
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        image: ["archlinux:latest", "fedora:latest", "ubuntu:24.04", "debian:stable"]
+    container: ${{ matrix.image }}
+    steps:
+      # Git must exist before actions/checkout, or checkout falls back to a
+      # tarball without .git and the README smoke test cannot clone it.
+      - name: install git before checkout
+        run: |
+          if command -v apt-get >/dev/null; then
+            apt-get update -qq
+            DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends git ca-certificates tar gzip >/dev/null
+          elif command -v dnf >/dev/null; then
+            dnf install -y -q git-core tar gzip >/dev/null
+          elif command -v pacman >/dev/null; then
+            pacman -Syu --noconfirm --needed git tar gzip >/dev/null
+          else
+            echo "unknown image"; exit 1
+          fi
+          git --version
+      - uses: actions/checkout@v4
+      - name: assert a real git checkout
+        run: |
+          test -d .git
+          git config --global --add safe.directory "$PWD"
+          git rev-parse --is-inside-work-tree
+      - name: deps
+        run: sh tests/ci-deps.sh
+      - name: lint, tests and the README quickstart as a normal user
+        run: |
+          useradd -m tester
+          cp -a . /home/tester/repo
+          chown -R tester /home/tester/repo
+          su tester -c "cd /home/tester/repo && test -d .git && make lint-sh && PATH=/opt/nap-vm-venv/bin:\$PATH make lint-py test smoke"

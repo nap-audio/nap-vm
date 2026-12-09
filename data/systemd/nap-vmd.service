@@ -1,0 +1,12 @@
+# Installed by nap-vm (`nap-vm setup`); removed by `nap-vm uninstall`.
+[Unit]
+Description=nap-vm window daemon (Windows apps as Hyprland windows)
+After=graphical-session.target
+PartOf=graphical-session.target
+
+[Service]
+ExecStart=@NAP_VMD@
+Restart=on-failure
+
+[Install]
+WantedBy=graphical-session.target

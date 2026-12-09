@@ -1,0 +1,8 @@
+# Installed by nap-vm when [auto_install] enabled = true; removed by `nap-vm uninstall`.
+# Asks (a notification with buttons) before anything is installed, and only ever in the VM.
+[Unit]
+Description=nap-vm: offer new Windows installers for installation in the VM
+
+[Service]
+Type=oneshot
+ExecStart=@NAP_VM@ watch --once
