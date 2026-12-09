@@ -22,7 +22,6 @@ Review round 2 (before any release):
   separately for a library disk outside the VM directory.
 - VM commands refuse to run on non-x86_64 hosts before changing anything.
 
-
 - First version, cut out of a private VM project (credited in NOTICE.md) with a fresh history.
 - `install.sh`/`uninstall.sh`: user-level install of the `nap-vm` command,
   ownership-safe with a SHA-256 record, dry-run.

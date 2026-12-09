@@ -38,7 +38,7 @@ Check: `uname -m` prints `x86_64`. (Both routes need an x86_64 machine.)
 
 ## Route A: yabridge (plugins that run in Wine)
 
-1. Read the yabridge README (https://github.com/robbert-vdh/yabridge) and note
+1. Read the yabridge README (<https://github.com/robbert-vdh/yabridge>) and note
    which Wine version it currently recommends. Show the user.
 2. Install Wine in that version and yabridge plus `yabridgectl`. On Arch both
    yabridge packages are in the AUR; ask the user which AUR helper they use, or
@@ -48,11 +48,13 @@ Check: `uname -m` prints `x86_64`. (Both routes need an x86_64 machine.)
    from the vendor). Run it with Wine: `wine /path/to/installer.exe`.
    Check: the plugin's `.vst3` (or `.dll`) exists below `~/.wine/drive_c`.
 4. Tell yabridge where the plugins are and sync:
+
    ```sh
    yabridgectl add "$HOME/.wine/drive_c/Program Files/Common Files/VST3"
    yabridgectl sync
    yabridgectl status
    ```
+
    Check: `yabridgectl status` lists the plugin as synced, without errors.
 5. In the DAW, rescan plugins and load one.
    Check: the plugin's window opens and it passes audio. Ask the user to confirm.
@@ -81,21 +83,25 @@ which Windows settings the first logon changes).
    QEMU as the user). On a non-x86_64 machine nap-vm refuses its VM
    commands; stop route B there and tell the user.
 2. Install nap-vm, dry-run first:
+
    ```sh
    git clone https://github.com/nap-audio/nap-vm.git && cd nap-vm
    ./install.sh --dry-run
    ./install.sh
    "$HOME/.local/bin/nap-vm" doctor
    ```
+
    Check: `doctor` lists nothing as `missing`. If it does, show the user the
    printed package command; with a yes, run
    `"$HOME/.local/bin/nap-vm" doctor --install-missing` (sudo, says why).
    The Rust Windows target is added with `rustup target add x86_64-pc-windows-gnu`.
 3. Ask the user for the path to their Windows ISO. Show the plan, then install:
+
    ```sh
    "$HOME/.local/bin/nap-vm" install --iso /path/to/windows.iso --dry-run
    "$HOME/.local/bin/nap-vm" install --iso /path/to/windows.iso
    ```
+
    It asks which edition (the one the user's licence covers) and whether
    downloaded installers should be offered for install in the VM (default no).
    Check: `"$HOME/.local/bin/nap-vm" vm status` says `running`. Wait until the
@@ -108,9 +114,11 @@ which Windows settings the first logon changes).
    /path/to/windows.iso --retry`. Use `--retry` also after any interrupted
    install; it deletes only the files that install had recorded.
 4. Integrate it:
+
    ```sh
    "$HOME/.local/bin/nap-vm" setup
    ```
+
    Check: every step prints `ok`, including `first-logon` and `guest` (the
    `L:` disk and the shared folder); Windows apps appear in the Omarchy menu;
    the Windows icon is in the bar. If `first-logon` fails, show the user the
